@@ -13,7 +13,7 @@ SAYFA = '''<!doctype html><html><head><meta charset="utf-8"><style id="site-tema
 <main style="margin-top:40px"><div class="epitaxy-codeblock" style="background:#222"><button data-cds="Button"><span data-cds-part="paint"></span><svg><path d="M0 0L10 10"/></svg></button><pre class="code-block__code" style="background:#111">echo gizli_olmayan_bir_komut_ama_uzun_bir_satir_ki_kesilsin_mi_gorelim_bakalim_evet</pre></div>
 <div class="epitaxy-codeblock" id="kod2"><div class="epitaxy-fence"><diffs-container style="display:block;height:40px;background:#191919"></diffs-container></div><button data-cds="Button" aria-label="Kodu kopyala">⧉</button></div>
 <div role="dialog" id="kapali-cekmece" inert style="position:fixed;left:-384px;top:0;width:384px;height:300px">kapalı kenar çubuğu</div>
-<div role="menu" style="position:fixed;top:200px;left:20px"><div role="menuitemradio">archive-merkez</div><input value="aranan_metin"></div>
+<div role="menu" style="position:fixed;top:200px;left:20px"><div role="menuitemradio">merkez</div><input value="aranan_metin"></div>
 <p id="hedef">Dokunulacak paragraf</p></main></body></html>'''
 SHIM = """window.__d = JSON.parse(localStorage.getItem('__d') || '{}');
 window.GM_getValue = (k, v) => k in __d ? __d[k] : v; window.GM_setValue = (k, v) => { __d[k] = v; localStorage.setItem('__d', JSON.stringify(__d)); };

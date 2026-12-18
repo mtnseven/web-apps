@@ -14,7 +14,7 @@
 #   GET  /v1/projeler       Proje Ağacı 0.9.0 için proje listesi, yalnız okunur:
 #                       {"zaman", "projeler": [{"emoji", "ad", "klasor", "vps"}]}
 #                       Kaynak: --projeler klasöründe CLAUDE.md taşıyan alt klasörler ve
-#                       archive-ortak/Harita_projeler.md D tablosu ile F listesi (emoji, ad).
+#                       ortak/Harita_projeler.md D tablosu ile F listesi (emoji, ad).
 #                       Haritada satırı olmayan yeni klasör emojisiz gelir.
 import argparse, html, json, os, re, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -27,7 +27,7 @@ KILIT = threading.Lock()
 KOK = '/srv/esitle'
 OZET = {}  # ad -> (surum, zaman, cihaz); büyük dosya her istekte çözülmesin
 PROJELER_KOK = '/home/claude/projeler'
-HARITA = 'archive-ortak/Harita_projeler.md'
+HARITA = 'ortak/Harita_projeler.md'
 # D tablosu: | Claude.Web | code.X | archive-x | emoji |   F: - <emoji> <Ad> — https://claude.ai/project/...
 D_SATIR = re.compile(r'^\|\s*([^|]+?)\s*\|\s*code\.([^|\s]+)\s*\|\s*(archive-[a-z0-9-]+)\s*\|\s*(\S+)\s*\|\s*$')
 F_SATIR = re.compile(r'^- (\S+) (\S+) — https://claude\.ai/project/')

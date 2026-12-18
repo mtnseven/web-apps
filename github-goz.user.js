@@ -2,7 +2,7 @@
 // @name         GitHub Göz
 // @namespace    metin-github-goz
 // @version      0.4.2
-// @description  GitHub koyu temalarında yazıyı yumuşatır, mavi bağlantıyı açar, kalın yazıyı inceltir, bağlantı alt çizgisini kaldırır (Soft dark için ayarlı); archive-ortak Pano.md sayfasını kitap düzeninde okuyucuya çevirir
+// @description  GitHub koyu temalarında yazıyı yumuşatır, mavi bağlantıyı açar, kalın yazıyı inceltir, bağlantı alt çizgisini kaldırır (Soft dark için ayarlı); ortak Pano.md sayfasını kitap düzeninde okuyucuya çevirir
 // @match        https://github.com/*
 // @match        https://gist.github.com/*
 // @run-at       document-start
@@ -22,7 +22,7 @@
 
   /* ================================================================
      RENKLER — her renk tek işe bağlı. Kontrast Soft dark zemininde
-     (#212830) ölçüldü; hedef 4,5-7 (archive-vps-ana-yonetim
+     (#212830) ölçüldü; hedef 4,5-7 (vps-yonetim
      Harita/Profil_goz_gorunum.md A: parlama sınırı ~7).
      GitHub'ın kendi değeri yanda: yazı 10,3 (patlak), mavi 4,3 (koyu).
      ================================================================ */
@@ -100,7 +100,7 @@ h1, h2, h3, h4, .h1, .h2, .h3, .h4 { font-weight: ${KALIN} !important; }
   });
 
   /* ================================================================
-     PANO OKUYUCU (0.3.0) — archive-ortak Pano.md sayfası kitap düzeninde.
+     PANO OKUYUCU (0.3.0) — ortak Pano.md sayfası kitap düzeninde.
      Metin 24.11.2026: "tüm sınırlamaları tampermonkey ile üstesinden gel.
      çok çok daha gelişmiş olsun" ; "en iyisi kitap stilimiz".
      Düzen x-bicim-kitap'tan: tek sütun, dar sayfa, koyu zemin, İçindekiler,
@@ -108,8 +108,8 @@ h1, h2, h3, h4, .h1, .h2, .h3, .h4 { font-weight: ${KALIN} !important; }
      başlığıyla birlikte iki çift çizgi arasında durur.
      Veri: Pano.json (Betik_pano_uret.py üretir); sayfadaki Markdown okunmaz.
      ================================================================ */
-  const PANO_YOL = '/imbat12/archive-ortak/blob/main/Pano.md';
-  const PANO_VERI = 'https://github.com/imbat12/archive-ortak/raw/main/Pano.json';
+  const PANO_YOL = '/imbat12/ortak/blob/main/Pano.md';
+  const PANO_VERI = 'https://github.com/imbat12/ortak/raw/main/Pano.json';
   const KITAP = {
     zemin:   '#0b0d0f', // sayfa (kitap ve Word skill'i)
     yuzey:   '#080a0d', // açık iş kutusu
@@ -469,7 +469,7 @@ h1, h2, h3, h4, .h1, .h2, .h3, .h4 { font-weight: ${KALIN} !important; }
      Metin 24.11.2026: "hangi işten bahsettiğimi ... otomatik yaz".
      Adres document-start anında okunur; GitHub sonra adresi değiştirebilir.
      ================================================================ */
-  const NOT_KID = location.pathname === '/imbat12/archive-ortak/edit/main/Notlar.md'
+  const NOT_KID = location.pathname === '/imbat12/ortak/edit/main/Notlar.md'
     ? new URLSearchParams(location.search).get('not') : null;
 
   function notSatiriBul(veri, kid) {
